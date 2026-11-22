@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "just-like-rays",
+	"id": "${project_id}",
 	"version": "${version}",
 	"name": "Just Like Rays",
 	"description": "Make light sources lit the environment in a more realistic way",
@@ -11,7 +11,7 @@
 		"homepage": "https://modrinth.com/mod/just-like-rays",
 		"sources": "https://github.com/RBLG/just-like-rays"
 	},
-	"license": " ",
+	"license": "GPLv3",
 	"icon": "assets/just-like-rays/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -30,9 +30,9 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.16.7",
-		"minecraft": "~1.21.4",
-		"java": ">=21"
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}"
 	},
 	"accessWidener" : "yeet.accesswidener"
 }
