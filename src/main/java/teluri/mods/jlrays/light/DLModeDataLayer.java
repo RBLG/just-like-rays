@@ -8,12 +8,12 @@ import teluri.mods.jlrays.config.IDepthHandler;
  * @author RBLG
  * @since v0.3.0
  */
-public class DlDataLayer extends DynDataLayer {
+public class DLModeDataLayer extends DynDataLayer {
 
 	/**
 	 * instantiate empty
 	 */
-	public DlDataLayer() {
+	public DLModeDataLayer() {
 		super();
 	}
 
@@ -22,7 +22,7 @@ public class DlDataLayer extends DynDataLayer {
 	 * 
 	 * @param defaultvalue
 	 */
-	public DlDataLayer(int defaultvalue) {
+	public DLModeDataLayer(int defaultvalue) {
 		super(defaultvalue);
 	}
 
@@ -31,13 +31,13 @@ public class DlDataLayer extends DynDataLayer {
 	 * 
 	 * @param ndata
 	 */
-	public DlDataLayer(byte[] ndata) {
+	public DLModeDataLayer(byte[] ndata) {
 		super(ndata);
 	}
 
 	@Override
-	public DlDataLayer copy() {
-		return this.data == null ? new DlDataLayer(this.defaultValue) : new DlDataLayer((byte[]) this.data.clone());
+	public DLModeDataLayer copy() {
+		return this.data == null ? new DLModeDataLayer(this.defaultValue) : new DLModeDataLayer((byte[]) this.data.clone());
 	}
 
 	@Override
@@ -54,17 +54,17 @@ public class DlDataLayer extends DynDataLayer {
 
 		@Override
 		public DynDataLayer createDataLayer() {
-			return new DlDataLayer();
+			return new DLModeDataLayer();
 		}
 
 		@Override
 		public DynDataLayer createDataLayer(byte[] data) {
-			return new DlDataLayer(data);
+			return new DLModeDataLayer(data);
 		}
 
 		@Override
 		public DynDataLayer createDataLayer(int defaultval) {
-			return new DlDataLayer(defaultval);
+			return new DLModeDataLayer(defaultval);
 		}
 
 		@Override
