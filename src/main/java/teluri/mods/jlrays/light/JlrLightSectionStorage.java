@@ -56,8 +56,8 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		x = SectionPos.sectionRelative(BlockPos.getX(levelPos));
 		y = SectionPos.sectionRelative(BlockPos.getY(levelPos));
 		z = SectionPos.sectionRelative(BlockPos.getZ(levelPos));
-		if (dataLayer instanceof DynamicDataLayer) {
-			((DynamicDataLayer) dataLayer).add(x, y, z, lightLevel);
+		if (dataLayer instanceof DynDataLayer) {
+			((DynDataLayer) dataLayer).add(x, y, z, lightLevel);
 		} else {
 			JustLikeRays.LOGGER.warn("couldnt do a proper add because DataLayer wasnt DynamicDataLayer");
 		}
@@ -94,14 +94,14 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 	 */
 	public float getFullStoredLevel(long levelPos) {
 		long l = SectionPos.blockToSection(levelPos);
-		DataLayer dataLayer = (DynamicDataLayer) this.getDataLayer(l, true);
+		DataLayer dataLayer = (DynDataLayer) this.getDataLayer(l, true);
 
 		int x, y, z;
 		x = SectionPos.sectionRelative(BlockPos.getX(levelPos));
 		y = SectionPos.sectionRelative(BlockPos.getY(levelPos));
 		z = SectionPos.sectionRelative(BlockPos.getZ(levelPos));
-		if (dataLayer instanceof DynamicDataLayer) {
-			return ((DynamicDataLayer) dataLayer).getFull(x, y, z);
+		if (dataLayer instanceof DynDataLayer) {
+			return ((DynDataLayer) dataLayer).getFull(x, y, z);
 		} else {
 			JustLikeRays.LOGGER.warn("a DataLayer in JlrLightSectionStorage getFullStoredLevel wasnt a DynamicDataLayer");
 			return dataLayer.get(x, y, z);
@@ -111,7 +111,7 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 	/**
 	 * get data layer of a section coordinates while doing vanilla thingamagig so it should work like vanilla
 	 */
-	public synchronized DynamicDataLayer getDataLayerForCaching(int x, int y, int z) {
+	public synchronized DynDataLayer getDataLayerForCaching(int x, int y, int z) {
 		long l = SectionPos.asLong(x, y, z);
 		if (!this.storingLightForSection(l)) {
 			return null;
@@ -122,8 +122,8 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		} else {
 			dataLayer = this.getDataLayer(l, true);
 		}
-		if (dataLayer instanceof DynamicDataLayer) {
-			return (DynamicDataLayer) dataLayer;
+		if (dataLayer instanceof DynDataLayer) {
+			return (DynDataLayer) dataLayer;
 		} else {
 			JustLikeRays.LOGGER.warn("a DataLayer in JlrLightSectionStorage getDataLayerForCaching wasnt a DynamicDataLayer");
 			return null;
@@ -141,14 +141,14 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		if (layer == null) {
 			return;
 		}
-		if (!(layer instanceof DynamicDataLayer)) {
+		if (!(layer instanceof DynDataLayer)) {
 			JustLikeRays.LOGGER.error("not cached DataLayer isnt DynamicDataLayer during validity check");
 		}
 		DataLayer layer2 = getDataLayer(sectionPos, true);
 		if (layer2 == null) {
 			return;
 		}
-		if (!(layer2 instanceof DynamicDataLayer)) {
+		if (!(layer2 instanceof DynDataLayer)) {
 			JustLikeRays.LOGGER.error("cached datalayer isnt DynamicDataLayer during validity check");
 		}
 	}

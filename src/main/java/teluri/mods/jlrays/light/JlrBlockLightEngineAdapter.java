@@ -62,7 +62,7 @@ public class JlrBlockLightEngineAdapter extends LightEngine<JlrLightSectionStora
 
 	@Override
 	public void queueSectionData(long sectionPos, @Nullable DataLayer data) {
-		if (data != null && !(data instanceof DynamicDataLayer)) {
+		if (data != null && !(data instanceof DynDataLayer)) {
 			JustLikeRays.LOGGER.warn("block light DataLayer isnt DynamicDataLayer");
 		}
 		super.queueSectionData(sectionPos, data);
@@ -120,7 +120,7 @@ public class JlrBlockLightEngineAdapter extends LightEngine<JlrLightSectionStora
 		storage.swapSectionMap();
 	}
 
-	public DynamicDataLayer getDataLayer(int x, int y, int z) {
+	public DynDataLayer getDataLayer(int x, int y, int z) {
 		return storage.getDataLayerForCaching(x, y, z);
 	}
 

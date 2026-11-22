@@ -3,17 +3,17 @@ package teluri.mods.jlrays.light;
 import teluri.mods.jlrays.config.IDepthHandler;
 
 /**
- * DataLayer implementation for byte sized light level
+ * DataLayer implementation for the direct lighting only mode
  * 
  * @author RBLG
- * @since v0.2.0
+ * @since v0.3.0
  */
-public class ByteDataLayer extends DynamicDataLayer {
+public class DlDataLayer extends DynDataLayer {
 
 	/**
 	 * instantiate empty
 	 */
-	public ByteDataLayer() {
+	public DlDataLayer() {
 		super();
 	}
 
@@ -22,7 +22,7 @@ public class ByteDataLayer extends DynamicDataLayer {
 	 * 
 	 * @param defaultvalue
 	 */
-	public ByteDataLayer(int defaultvalue) {
+	public DlDataLayer(int defaultvalue) {
 		super(defaultvalue);
 	}
 
@@ -31,13 +31,13 @@ public class ByteDataLayer extends DynamicDataLayer {
 	 * 
 	 * @param ndata
 	 */
-	public ByteDataLayer(byte[] ndata) {
+	public DlDataLayer(byte[] ndata) {
 		super(ndata);
 	}
 
 	@Override
-	public ByteDataLayer copy() {
-		return this.data == null ? new ByteDataLayer(this.defaultValue) : new ByteDataLayer((byte[]) this.data.clone());
+	public DlDataLayer copy() {
+		return this.data == null ? new DlDataLayer(this.defaultValue) : new DlDataLayer((byte[]) this.data.clone());
 	}
 
 	@Override
@@ -53,18 +53,18 @@ public class ByteDataLayer extends DynamicDataLayer {
 	public static class ByteDataLayerFactory implements IDepthHandler {
 
 		@Override
-		public DynamicDataLayer createDataLayer() {
-			return new ByteDataLayer();
+		public DynDataLayer createDataLayer() {
+			return new DlDataLayer();
 		}
 
 		@Override
-		public DynamicDataLayer createDataLayer(byte[] data) {
-			return new ByteDataLayer(data);
+		public DynDataLayer createDataLayer(byte[] data) {
+			return new DlDataLayer(data);
 		}
 
 		@Override
-		public DynamicDataLayer createDataLayer(int defaultval) {
-			return new ByteDataLayer(defaultval);
+		public DynDataLayer createDataLayer(int defaultval) {
+			return new DlDataLayer(defaultval);
 		}
 
 		@Override

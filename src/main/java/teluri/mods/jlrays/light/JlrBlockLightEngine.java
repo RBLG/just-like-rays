@@ -486,7 +486,7 @@ public class JlrBlockLightEngine {
 	 * @param newemit new emition value
 	 */
 	public void updateLight(Vector3i source, Vector3i xyz, float ovisi, float nvisi, int oldemit, int newemit, TaskCache taskCache) {
-		DynamicDataLayer data = taskCache.getCachedDataLayer(xyz.x, xyz.y, xyz.z);
+		DynDataLayer data = taskCache.getCachedDataLayer(xyz.x, xyz.y, xyz.z);
 		if (data == null) {
 			return;
 		}
@@ -495,7 +495,7 @@ public class JlrBlockLightEngine {
 			int lx = SectionPos.sectionRelative(xyz.x);
 			int ly = SectionPos.sectionRelative(xyz.y);
 			int lz = SectionPos.sectionRelative(xyz.z);
-			int index = DynamicDataLayer.getIndex(lx, ly, lz);
+			int index = DynDataLayer.getIndex(lx, ly, lz);
 			data.add(index, change);
 			taskCache.notifyUpdate(xyz.x, xyz.y, xyz.z);
 		}

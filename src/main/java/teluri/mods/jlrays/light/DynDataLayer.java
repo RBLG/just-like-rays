@@ -18,7 +18,7 @@ import teluri.mods.jlrays.util.ToneMapperHelper;
  * @author RBLG
  * @since v0.2.0
  */
-public abstract class DynamicDataLayer extends DataLayer {
+public abstract class DynDataLayer extends DataLayer {
 	// TODO maybe lazy init to ensure it doesnt happen to early?
 	public static final StreamCodec<ByteBuf, byte[]> DYNAMIC_STREAM_CODEC = ByteBufCodecs.byteArray(JlrConfig.LazyGet().getFullDataLayerSize());
 	/**
@@ -26,14 +26,13 @@ public abstract class DynamicDataLayer extends DataLayer {
 	 */
 	public static final int SIZE = 4096;
 	public static final int HALF_SIZE = 2048;
-	public static final int MERGED_SIZE = 4096 + 2048;
 
 	public final int precision;
 
 	/**
 	 * instantiate empty
 	 */
-	public DynamicDataLayer() {
+	public DynDataLayer() {
 		this(0);
 	}
 
@@ -42,7 +41,7 @@ public abstract class DynamicDataLayer extends DataLayer {
 	 * 
 	 * @param defaultvalue
 	 */
-	public DynamicDataLayer(int defaultvalue) {
+	public DynDataLayer(int defaultvalue) {
 		super(defaultvalue);
 		this.precision = JlrConfig.LazyGet().precision;
 	}
@@ -52,7 +51,7 @@ public abstract class DynamicDataLayer extends DataLayer {
 	 * 
 	 * @param ndata
 	 */
-	public DynamicDataLayer(byte[] ndata) {
+	public DynDataLayer(byte[] ndata) {
 		this(0);
 		int wantedSize = getExpectedSize();
 		int receivedSize = ndata.length;
@@ -121,7 +120,7 @@ public abstract class DynamicDataLayer extends DataLayer {
 	}
 
 	@Override
-	public abstract DynamicDataLayer copy();
+	public abstract DynDataLayer copy();
 
 	public boolean isEmpty() {
 		return data == null;
