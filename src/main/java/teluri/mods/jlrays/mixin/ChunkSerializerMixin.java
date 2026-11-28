@@ -11,12 +11,13 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.storage.SerializableChunkData;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import teluri.mods.jlrays.config.JlrConfig;
 import teluri.mods.jlrays.data.AbsDataLayer;
 
 /**
  * modifies the chunk serialization/deserialization logic to handle jlr data
+ *
  * @author RBLG
  * @since
  */
@@ -27,7 +28,7 @@ public class ChunkSerializerMixin {
      * remove vanilla dataLayer initialization
      */
     @WrapOperation(method = "parse*", at = @At(value = "NEW", ordinal = 0, target = "([B)Lnet/minecraft/world/level/chunk/DataLayer;"))
-    static private DataLayer removeVanilla(byte[] jlrdata, Operation<DataLayer> original, @Local(ordinal = 2) CompoundTag compoundTag3) {
+    static private DataLayer removeVanilla(byte[] data, Operation<DataLayer> original) {
         return null;
     }
 
@@ -40,18 +41,19 @@ public class ChunkSerializerMixin {
                     "Lnet/minecraft/world/level/chunk/DataLayer;)" +
                     "Lnet/minecraft/world/level/chunk/storage/SerializableChunkData$SectionData;"//
     ))
-    static private void parseDl(CallbackInfo ci, @Local(ordinal = 0) LocalRef<DataLayer> datalayer, @Local(ordinal = 2) CompoundTag compoundTag3) {
+    static private void parseDl(CallbackInfoReturnable<SerializableChunkData> ci, @Local(ordinal = 0) LocalRef<DataLayer> datalayer, @Local(ordinal = 2) CompoundTag compoundTag3) {
         datalayer.set(JlrConfig.get().lightingMode.createDataLayer(compoundTag3));
     }
 
     @WrapOperation(method = "write*", at = @At(value = "INVOKE", ordinal = 0,
             target = "Lnet/minecraft/nbt/CompoundTag;putByteArray(Ljava/lang/String;[B)V"
     ))
-    static private void writeDl(DataLayer datalayer, Operation<byte[]> original, @Local(ordinal = 1) CompoundTag compoundTag2, @Local SectionData sectionData) {
+    static private void writeDl(CompoundTag tag, String key, byte[] data, Operation<Void> original, @Local SectionData sectionData) {
+        var datalayer = sectionData.blockLight;
         if (datalayer instanceof AbsDataLayer) {
-            ((AbsDataLayer) datalayer).write(compoundTag2);
+            ((AbsDataLayer) datalayer).write(tag);
         } else {
-            original.call(datalayer);
+            original.call(tag, key, data);
         }
     }
 
