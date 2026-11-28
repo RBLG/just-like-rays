@@ -1,48 +1,43 @@
 package teluri.mods.jlrays.config;
 
+import teluri.mods.jlrays.config.mode.SdoMode;
+
 /**
  * general config for the light engine
- * 
+ *
  * @author RBLG
  * @since v0.2.0
  */
 public class JlrConfig {
-	/**
-	 * Config singleton
-	 */
-	private static JlrConfig settings = null;
+    /**
+     * Config singleton
+     */
+    private static JlrConfig config = new JlrConfig();
 
-	public static JlrConfig LazyGet() {
-		return settings == null ? (settings = new JlrConfig()) : settings;
-	}
+    /**
+     * @return the config singleton
+     */
+    public static JlrConfig get() {
+        return config;
+    }
 
-	/**
-	 * memory allocated to individual light level values
-	 */
-	public IDepthHandler depthHandler = IDepthHandler.BYTE;
+    /**
+     * light simulation mode
+     * <br/>  SdoMode : Simple Direct Only, simulate a single light bounce
+     * <br/> SdffMode : Simple Direct + Floodfill Fallback TODO
+     * <br/> SdfbMode : Simple Direct + Floodfill for fallback and Bounce TODO
+     * <br/>  FdoMode : Face Direct Only, SDO but with FBGBV output, x6 the memory need TODO?
+     * <br/> + TODO FDFF?,FDFB,Fo?
+     */
+    public ILightingMode lightingMode = new SdoMode();
 
-	/**
-	 * bits before the point in the light level fixed point number. allow better quality when sources are stacking
-	 */
-	public int precision = 0;
+    /***
+     * distance multiplier for light falloff
+     */
+    public float distanceRatio = 0.15f;
 
-	/***
-	 * distance multiplier for light falloff
-	 */
-	public float distanceRatio = 0.1f;
-
-	/**
-	 * flat malus on light level value (pre rounding). allow values to hit 0 and so have a finite range
-	 */
-	public final float minimumValue = 0.5f;
-
-	public final boolean fakeLightBounce = false;
-
-	public int getFullDataLayerSize() {
-		return depthHandler.getDataLayerSize() + (fakeLightBounce ? 2048 : 0);
-	}
-
-	public JlrConfig() {
-
-	}
+    /**
+     * flat malus on light level value (pre rounding). allow values to hit 0 and so have a finite range
+     */
+    public final float minimumValue = 0.5f;
 }

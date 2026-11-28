@@ -12,7 +12,8 @@ import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.material.FluidState;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.light.DynDataLayer;
+import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.data.SdoDataLayer;
 import teluri.mods.jlrays.light.JlrBlockLightEngine;
 import teluri.mods.jlrays.light.JlrLightSectionStorage;
 import teluri.mods.jlrays.light.sight.misc.AlphaHolder;
@@ -41,7 +42,7 @@ public class TaskCache implements IBlockStateProvider, IAlphaProvider {
 	protected final JlrLightSectionStorage lightStorage;
 
 	protected final LightChunk[][] chunkCache; // blockstate sources (never null)
-	protected final DynDataLayer[][][] lightCache; // light level data (can be nulls)
+	protected final SdoDataLayer[][][] lightCache; // light level data (can be nulls)
 	protected final boolean[][][] affectedCache; // used to tell mc what section need to be rebuilt
 
 	public TaskCache(int nax, int nay, int naz, int nbx, int nby, int nbz, LightChunkGetter nchunkgetter, JlrLightSectionStorage nlightstorage) {
@@ -68,7 +69,7 @@ public class TaskCache implements IBlockStateProvider, IAlphaProvider {
 		lenz = sbz - saz + 1;
 
 		chunkCache = new LightChunk[lenx][lenz];
-		lightCache = new DynDataLayer[lenx][leny][lenz];
+		lightCache = new SdoDataLayer[lenx][leny][lenz];
 		affectedCache = new boolean[lenx + 2][leny + 2][lenz + 2];
 		for (int itx = sax; itx <= sbx; itx++) {
 			for (int itz = saz; itz <= sbz; itz++) {
@@ -129,14 +130,14 @@ public class TaskCache implements IBlockStateProvider, IAlphaProvider {
 		return chunkCache[sx][sz];
 	}
 
-	public DynDataLayer getCachedDataLayer(int x, int y, int z) {
+	public SdoDataLayer getCachedDataLayer(int x, int y, int z) {
 		int sx = SectionPos.blockToSectionCoord(x);
 		int sy = SectionPos.blockToSectionCoord(y);
 		int sz = SectionPos.blockToSectionCoord(z);
 		return getCachedDataLayerFromSectionPos(sx, sy, sz);
 	}
 
-	public DynDataLayer getCachedDataLayerFromSectionPos(int sx, int sy, int sz) {
+	public SdoDataLayer getCachedDataLayerFromSectionPos(int sx, int sy, int sz) {
 		return lightCache[sx - sax][sy - say][sz - saz];
 	}
 

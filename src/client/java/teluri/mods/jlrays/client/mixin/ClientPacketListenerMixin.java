@@ -32,7 +32,7 @@ public class ClientPacketListenerMixin {
 		if (lightLayer != LightLayer.BLOCK) {
 			return original.call();
 		}
-		return JlrConfig.LazyGet().depthHandler.createDataLayer();
+		return JlrConfig.get().lightingMode.createDataLayer();
 	}
 
 	/**
@@ -45,13 +45,13 @@ public class ClientPacketListenerMixin {
 		if (lightLayer != LightLayer.BLOCK) {
 			return original.call(data);
 		}
-		JlrConfig conf = JlrConfig.LazyGet();
-		if (data.length != conf.getFullDataLayerSize()) {
+		JlrConfig conf = JlrConfig.get();
+        if (data.length != conf.lightingMode.getDataLayerSize()) {
 			String msg = "received a packet with a length incoherent with jlr config, server config is probably different from this client config?";
 			JustLikeRays.LOGGER.warn(msg);
 		}
 
-		return conf.depthHandler.createDataLayer(data);
+		return conf.lightingMode.createDataLayer(data);
 
 	}
 }

@@ -12,6 +12,8 @@ import net.minecraft.world.level.lighting.DataLayerStorageMap;
 import net.minecraft.world.level.lighting.LayerLightSectionStorage;
 import teluri.mods.jlrays.JustLikeRays;
 import teluri.mods.jlrays.config.JlrConfig;
+import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.data.SdoDataLayer;
 
 /**
  * implementation of LayerLightSectionStorage to make use of the new fancy effects of ByteDataLayer to be used by the custom light engine
@@ -41,7 +43,7 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 	@Override
 	protected DataLayer createDataLayer(long sectionPos) {
 		DataLayer dataLayer = this.queuedSections.get(sectionPos);
-		return dataLayer != null ? dataLayer : JlrConfig.LazyGet().depthHandler.createDataLayer();
+		return dataLayer != null ? dataLayer : JlrConfig.get().lightingMode.createDataLayer();
 	}
 
 	public void addStoredLevel(long levelPos, int lightLevel) {
@@ -56,8 +58,8 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		x = SectionPos.sectionRelative(BlockPos.getX(levelPos));
 		y = SectionPos.sectionRelative(BlockPos.getY(levelPos));
 		z = SectionPos.sectionRelative(BlockPos.getZ(levelPos));
-		if (dataLayer instanceof DynDataLayer) {
-			((DynDataLayer) dataLayer).add(x, y, z, lightLevel);
+		if (dataLayer instanceof SdoDataLayer) {
+			((SdoDataLayer) dataLayer).add(x, y, z, lightLevel);
 		} else {
 			JustLikeRays.LOGGER.warn("couldnt do a proper add because DataLayer wasnt DynamicDataLayer");
 		}
@@ -94,14 +96,14 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 	 */
 	public float getFullStoredLevel(long levelPos) {
 		long l = SectionPos.blockToSection(levelPos);
-		DataLayer dataLayer = (DynDataLayer) this.getDataLayer(l, true);
+		DataLayer dataLayer = (AbsDataLayer) this.getDataLayer(l, true);
 
 		int x, y, z;
 		x = SectionPos.sectionRelative(BlockPos.getX(levelPos));
 		y = SectionPos.sectionRelative(BlockPos.getY(levelPos));
 		z = SectionPos.sectionRelative(BlockPos.getZ(levelPos));
-		if (dataLayer instanceof DynDataLayer) {
-			return ((DynDataLayer) dataLayer).getFull(x, y, z);
+		if (dataLayer instanceof SdoDataLayer) {
+			return ((SdoDataLayer) dataLayer).Get(x, y, z);
 		} else {
 			JustLikeRays.LOGGER.warn("a DataLayer in JlrLightSectionStorage getFullStoredLevel wasnt a DynamicDataLayer");
 			return dataLayer.get(x, y, z);
@@ -111,7 +113,7 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 	/**
 	 * get data layer of a section coordinates while doing vanilla thingamagig so it should work like vanilla
 	 */
-	public synchronized DynDataLayer getDataLayerForCaching(int x, int y, int z) {
+	public synchronized SdoDataLayer getDataLayerForCaching(int x, int y, int z) {
 		long l = SectionPos.asLong(x, y, z);
 		if (!this.storingLightForSection(l)) {
 			return null;
@@ -122,8 +124,8 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		} else {
 			dataLayer = this.getDataLayer(l, true);
 		}
-		if (dataLayer instanceof DynDataLayer) {
-			return (DynDataLayer) dataLayer;
+		if (dataLayer instanceof SdoDataLayer) {
+			return (SdoDataLayer) dataLayer;
 		} else {
 			JustLikeRays.LOGGER.warn("a DataLayer in JlrLightSectionStorage getDataLayerForCaching wasnt a DynamicDataLayer");
 			return null;
@@ -141,14 +143,14 @@ public class JlrLightSectionStorage extends LayerLightSectionStorage<JlrLightSec
 		if (layer == null) {
 			return;
 		}
-		if (!(layer instanceof DynDataLayer)) {
+		if (!(layer instanceof AbsDataLayer)) {
 			JustLikeRays.LOGGER.error("not cached DataLayer isnt DynamicDataLayer during validity check");
 		}
 		DataLayer layer2 = getDataLayer(sectionPos, true);
 		if (layer2 == null) {
 			return;
 		}
-		if (!(layer2 instanceof DynDataLayer)) {
+		if (!(layer2 instanceof AbsDataLayer)) {
 			JustLikeRays.LOGGER.error("cached datalayer isnt DynamicDataLayer during validity check");
 		}
 	}

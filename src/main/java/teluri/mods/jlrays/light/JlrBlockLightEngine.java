@@ -15,6 +15,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import teluri.mods.jlrays.config.BlockConfig;
 import teluri.mods.jlrays.config.JlrConfig;
+import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.data.SdoDataLayer;
 import teluri.mods.jlrays.light.misc.IBlockStateProvider;
 import teluri.mods.jlrays.light.misc.ILightStorage;
 import teluri.mods.jlrays.light.misc.SectionUpdate;
@@ -58,10 +60,10 @@ public class JlrBlockLightEngine {
 		taskCacheFactory = ntaskCacheFactory;
 		blockStateProvider = nBSProvider;
 		lightStorage = nLightStorage;
-		JlrConfig config = JlrConfig.LazyGet();
+		JlrConfig config = JlrConfig.get();
 
 		distanceRatio = config.distanceRatio;
-		precisionMultiplier = 1 << config.precision;
+		precisionMultiplier = 1 << 0;
 		correctedMinimumValue = config.minimumValue * precisionMultiplier;
 		minValCorrector2 = 15.001f / (15 - correctedMinimumValue); // so that the top value actually equals 15
 		rangeEdgeNumber = 1 / (correctedMinimumValue * distanceRatio);
@@ -486,7 +488,7 @@ public class JlrBlockLightEngine {
 	 * @param newemit new emition value
 	 */
 	public void updateLight(Vector3i source, Vector3i xyz, float ovisi, float nvisi, int oldemit, int newemit, TaskCache taskCache) {
-		DynDataLayer data = taskCache.getCachedDataLayer(xyz.x, xyz.y, xyz.z);
+		SdoDataLayer data = taskCache.getCachedDataLayer(xyz.x, xyz.y, xyz.z);
 		if (data == null) {
 			return;
 		}
@@ -495,7 +497,7 @@ public class JlrBlockLightEngine {
 			int lx = SectionPos.sectionRelative(xyz.x);
 			int ly = SectionPos.sectionRelative(xyz.y);
 			int lz = SectionPos.sectionRelative(xyz.z);
-			int index = DynDataLayer.getIndex(lx, ly, lz);
+			int index = AbsDataLayer.getIndex(lx, ly, lz);
 			data.add(index, change);
 			taskCache.notifyUpdate(xyz.x, xyz.y, xyz.z);
 		}

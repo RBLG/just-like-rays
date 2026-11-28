@@ -14,6 +14,7 @@ import net.minecraft.world.level.chunk.LightChunk;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
 import teluri.mods.jlrays.JustLikeRays;
+import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.light.misc.ILightStorage;
 import teluri.mods.jlrays.light.misc.TaskCache;
 
@@ -62,7 +63,7 @@ public class JlrBlockLightEngineAdapter extends LightEngine<JlrLightSectionStora
 
 	@Override
 	public void queueSectionData(long sectionPos, @Nullable DataLayer data) {
-		if (data != null && !(data instanceof DynDataLayer)) {
+		if (data != null && !(data instanceof AbsDataLayer)) {
 			JustLikeRays.LOGGER.warn("block light DataLayer isnt DynamicDataLayer");
 		}
 		super.queueSectionData(sectionPos, data);
@@ -120,7 +121,7 @@ public class JlrBlockLightEngineAdapter extends LightEngine<JlrLightSectionStora
 		storage.swapSectionMap();
 	}
 
-	public DynDataLayer getDataLayer(int x, int y, int z) {
+	public AbsDataLayer getDataLayer(int x, int y, int z) {
 		return storage.getDataLayerForCaching(x, y, z);
 	}
 
