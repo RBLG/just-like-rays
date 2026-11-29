@@ -11,21 +11,21 @@ import net.minecraft.world.level.lighting.LayerLightSectionStorage;
 import org.jetbrains.annotations.Nullable;
 import teluri.mods.jlrays.JustLikeRays;
 import teluri.mods.jlrays.config.JlrConfig;
+import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.util.MiscHelper;
 
-public abstract class AbsLightSectionStorage<DL extends DataLayer> extends LayerLightSectionStorage<AbsLightSectionStorage.AbsDataLayerStorageMap> {
+public abstract class AbsLightSectionStorage<DL extends AbsDataLayer> extends LayerLightSectionStorage<AbsLightSectionStorage.AbsDataLayerStorageMap> {
     protected AbsLightSectionStorage(LightChunkGetter chunkSource) {
         super(LightLayer.BLOCK, chunkSource, new AbsDataLayerStorageMap(new Long2ObjectOpenHashMap<>()));
     }
 
     @Override
     protected int getLightValue(long levelPos) {
-        long l = SectionPos.blockToSection(levelPos);
-        DataLayer dataLayer = this.getDataLayer(l, false);
-        int x, y, z;
-        x = SectionPos.sectionRelative(BlockPos.getX(levelPos));
-        y = SectionPos.sectionRelative(BlockPos.getY(levelPos));
-        z = SectionPos.sectionRelative(BlockPos.getZ(levelPos));
-        return dataLayer == null ? 0 : dataLayer.get(x, y, z);
+        long lpos = SectionPos.blockToSection(levelPos);
+        int index = MiscHelper.packedBlockToSectionIndex(levelPos);
+
+        DL datalayer = this.getDataLayer(lpos, false);
+        return datalayer != null ? datalayer.get(index) : 0;
     }
 
     @Override
@@ -36,7 +36,7 @@ public abstract class AbsLightSectionStorage<DL extends DataLayer> extends Layer
 
 
     /**
-     * trick to get a sync access to unsync methods
+     * trick to get a sync access to non-sync methods
      *
      * @param action
      */
@@ -44,6 +44,10 @@ public abstract class AbsLightSectionStorage<DL extends DataLayer> extends Layer
         action.run();
     }
 
+
+    public void notifyUpdate(long pos){
+        notifyUpdate(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos));
+    }
     public void notifyUpdate(int x, int y, int z) { // TODO remove synchronized perf hog?
         this.syncUsing(() -> {
             SectionPos.aroundAndAtBlockPos(x, y, z, this.sectionsAffectedByLightUpdates::add);
@@ -57,23 +61,6 @@ public abstract class AbsLightSectionStorage<DL extends DataLayer> extends Layer
         this.sectionsAffectedByLightUpdates.add(SectionPos.asLong(x, y, z));
     }
 
-
-    @Nullable
-    protected DL getUpToDateDataLayer(long pos) {
-        DataLayer datalayer;
-        if (this.changedSections.add(pos)) {
-            datalayer = this.updatingSectionData.copyDataLayer(pos);
-        } else {
-            datalayer = super.getDataLayer(pos, true);
-        }
-        if (this.instanceOfDl(datalayer)) {
-            return (DL) datalayer;
-        } else {
-            JustLikeRays.LOGGER.warn("a DataLayer in JlrLightSectionStorage was of the wrong type");
-            return null;
-        }
-    }
-
     /**
      * get data layer of a section coordinates while doing vanilla thingamagig so it should work like vanilla
      */
@@ -82,7 +69,38 @@ public abstract class AbsLightSectionStorage<DL extends DataLayer> extends Layer
         if (!this.storingLightForSection(pos)) {
             return null;
         }
-        return getUpToDateDataLayer(pos);
+        return getDirtyDataLayer(pos);
+    }
+
+
+    @Nullable
+    protected DL getDataLayer(long sectionPos, boolean cached) {
+        return tryCasting((cached ? this.updatingSectionData : this.visibleSectionData).getLayer(sectionPos));
+    }
+
+    @Nullable
+    protected DL getDataLayer(AbsDataLayerStorageMap map, long sectionPos) {
+        return tryCasting(map.getLayer(sectionPos));
+    }
+
+    @Nullable
+    protected DL getDirtyDataLayer(long pos) {
+        DataLayer datalayer;
+        if (this.changedSections.add(pos)) {
+            datalayer = this.updatingSectionData.copyDataLayer(pos);
+        } else {
+            datalayer = super.getDataLayer(pos, true);
+        }
+        return tryCasting(datalayer);
+    }
+
+    private DL tryCasting(DataLayer datalayer) {
+        if (this.instanceOfDl(datalayer)) {
+            return (DL) datalayer;
+        } else {
+            JustLikeRays.LOGGER.warn("a DataLayer in AbsLightSectionStorage was of the wrong type");
+            return null;
+        }
     }
 
     public abstract boolean instanceOfDl(DataLayer datalayer);

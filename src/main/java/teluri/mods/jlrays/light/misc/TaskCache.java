@@ -13,6 +13,7 @@ import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.material.FluidState;
 import teluri.mods.jlrays.JustLikeRays;
+import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.light.AbsLightSectionStorage;
 import teluri.mods.jlrays.light.SdoBlockLightEngine;
 import teluri.mods.jlrays.light.sight.misc.AlphaHolder;
@@ -31,7 +32,7 @@ import org.joml.Vector3i;
  * @author RBLG
  * @since v0.0.7
  */
-public class TaskCache<DL extends DataLayer, LS extends AbsLightSectionStorage<DL>> implements IBlockStateProvider, IAlphaProvider {
+public class TaskCache<DL extends AbsDataLayer, LS extends AbsLightSectionStorage<DL>> implements IBlockStateProvider, IAlphaProvider {
     protected final int ax, ay, az, bx, by, bz; // bounds TODO make paralelization even cooler by using that to paralelize sources
 
     protected final int sax, say, saz; // lower corner of the bounds aka 0,0,0 in cache section coordinates

@@ -13,6 +13,7 @@ import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3i;
+import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.light.misc.IBlockStateProvider;
 import teluri.mods.jlrays.light.misc.SectionUpdate;
 import teluri.mods.jlrays.light.misc.TaskCache;
@@ -23,7 +24,7 @@ import teluri.mods.jlrays.misc.ShinyBlockPos;
 
 import static teluri.mods.jlrays.util.MathHelper.sum;
 
-public abstract class ChangeBlockLightEngine<DL extends DataLayer, S extends AbsLightSectionStorage<DL>> extends AbsLightEngine<DL, S> {
+public abstract class ChangeBlockLightEngine<DL extends AbsDataLayer, S extends AbsLightSectionStorage<DL>> extends AbsLightEngine<DL, S> {
     // map of all the changes to process with the previous blockstate associated
     protected final Long2ObjectOpenHashMap<BlockState> changeMap = new Long2ObjectOpenHashMap<>();
     protected final Long2ObjectOpenHashMap<BlockState> sourceChangeMap = new Long2ObjectOpenHashMap<>();

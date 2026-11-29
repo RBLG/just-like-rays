@@ -17,7 +17,7 @@ import teluri.mods.jlrays.light.misc.TaskCache;
 
 import java.util.function.BiConsumer;
 
-public abstract class AbsLightEngine<DL extends DataLayer, S extends AbsLightSectionStorage<DL>> extends LightEngine<AbsLightSectionStorage.AbsDataLayerStorageMap, S> implements TaskCache.ITaskCacheFactory {
+public abstract class AbsLightEngine<DL extends AbsDataLayer, S extends AbsLightSectionStorage<DL>> extends LightEngine<AbsLightSectionStorage.AbsDataLayerStorageMap, S> implements TaskCache.ITaskCacheFactory {
     protected ThreadLocal<BlockPos.MutableBlockPos> threadLocalMutPos = ThreadLocal.withInitial(() -> new BlockPos.MutableBlockPos());
 
     protected AbsLightEngine(LightChunkGetter chunkSource, S storage) {
