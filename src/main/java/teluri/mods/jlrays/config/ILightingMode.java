@@ -2,6 +2,9 @@ package teluri.mods.jlrays.config;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.chunk.DataLayer;
+import net.minecraft.world.level.chunk.LightChunkGetter;
+import net.minecraft.world.level.lighting.LightEngine;
+import org.jetbrains.annotations.Nullable;
 import teluri.mods.jlrays.JustLikeRays;
 import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.util.ActionWithCooldown;
@@ -22,7 +25,7 @@ public interface ILightingMode {
 
     int getDataLayerSize();
 
-    //JlrBlockLightEngine getBlockLightEngine();
-
     AbsDataLayer createDataLayer(CompoundTag compoundTag3);
+
+    @Nullable LightEngine<?,?> createEngine(LightChunkGetter lightChunkGetter);
 }

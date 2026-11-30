@@ -11,6 +11,7 @@ import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.lighting.LightEventListener;
+import teluri.mods.jlrays.config.JlrConfig;
 import teluri.mods.jlrays.light.SdoBlockLightEngine;
 
 
@@ -28,7 +29,7 @@ public abstract class LevelLightEngineMixin implements LightEventListener {
 
 	@Inject(method = "<init>*", at = @At(value = "RETURN"))
 	public void replaceBlockEngineOnInit(LightChunkGetter lightChunkGetter, boolean blockLight, boolean skyLight, CallbackInfo info) {
-		blockEngine = blockLight ? new SdoBlockLightEngine(lightChunkGetter) : null;
+		blockEngine = blockLight ? JlrConfig.get().lightingMode.createEngine(lightChunkGetter) : null;
 	}
 
 }

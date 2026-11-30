@@ -96,7 +96,7 @@ public class BlockConfig {
 		/**
 		 * add a patch on a blockstatebase with included access to blockstate emit and opacity
 		 */
-		public void addLightPatch(LightPropertiesPatch bsmod) {
+		public void addLightPatch(ILightPropertiesPatch bsmod) {
 			this.addPatch(bsmod);
 		}
 

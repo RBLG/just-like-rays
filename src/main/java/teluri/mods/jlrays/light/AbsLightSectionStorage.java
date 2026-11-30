@@ -45,9 +45,10 @@ public abstract class AbsLightSectionStorage<DL extends AbsDataLayer> extends La
     }
 
 
-    public void notifyUpdate(long pos){
+    public void notifyUpdate(long pos) {
         notifyUpdate(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos));
     }
+
     public void notifyUpdate(int x, int y, int z) { // TODO remove synchronized perf hog?
         this.syncUsing(() -> {
             SectionPos.aroundAndAtBlockPos(x, y, z, this.sectionsAffectedByLightUpdates::add);
@@ -95,10 +96,12 @@ public abstract class AbsLightSectionStorage<DL extends AbsDataLayer> extends La
     }
 
     private DL tryCasting(DataLayer datalayer) {
-        if (this.instanceOfDl(datalayer)) {
+        if (datalayer == null) {
+            return null;
+        } else if (this.instanceOfDl(datalayer)) {
             return (DL) datalayer;
         } else {
-            JustLikeRays.LOGGER.warn("a DataLayer in AbsLightSectionStorage was of the wrong type");
+            JustLikeRays.LOGGER.warn("a DataLayer in AbsLightSectionStorage was of the wrong type: " + datalayer.getClass());
             return null;
         }
     }

@@ -2,10 +2,14 @@ package teluri.mods.jlrays.config.mode;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.chunk.DataLayer;
+import net.minecraft.world.level.chunk.LightChunkGetter;
+import net.minecraft.world.level.lighting.LightEngine;
+import org.jetbrains.annotations.Nullable;
 import teluri.mods.jlrays.JustLikeRays;
 import teluri.mods.jlrays.config.ILightingMode;
 import teluri.mods.jlrays.data.SdoDataLayer;
 import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.light.SdoBlockLightEngine;
 import teluri.mods.jlrays.util.ActionWithCooldown;
 import teluri.mods.jlrays.util.MiscHelper;
 
@@ -42,6 +46,11 @@ public class SdoMode implements ILightingMode {
         }
 
         return new SdoDataLayer(jlrdata);
+    }
+
+    @Override
+    public @Nullable LightEngine<?, ?> createEngine(LightChunkGetter lightChunkGetter) {
+        return new SdoBlockLightEngine(lightChunkGetter);
     }
 
 }

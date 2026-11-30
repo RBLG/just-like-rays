@@ -13,7 +13,7 @@ import teluri.mods.jlrays.misc.IHasLightProperties;
  * @since v0.2.0
  */
 @FunctionalInterface
-public interface LightPropertiesPatch extends Consumer<BlockStateBase> {
+public interface ILightPropertiesPatch extends Consumer<BlockStateBase> {
 
 	default void accept(BlockStateBase bs) {
 		if (bs instanceof IHasLightProperties bsep) {
