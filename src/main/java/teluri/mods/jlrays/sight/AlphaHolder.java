@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.sight.misc;
+package teluri.mods.jlrays.sight;
 
 import org.joml.Vector3i;
 

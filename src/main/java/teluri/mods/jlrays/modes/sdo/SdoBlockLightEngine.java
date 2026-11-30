@@ -11,10 +11,10 @@ import teluri.mods.jlrays.config.JlrConfig;
 import teluri.mods.jlrays.modes.base.AbsDataLayer;
 import teluri.mods.jlrays.modes.base.ChangeBlockLightEngine;
 import teluri.mods.jlrays.misc.SectionUpdate;
-import teluri.mods.jlrays.modes.base.TaskCache;
+import teluri.mods.jlrays.misc.TaskCache;
 import teluri.mods.jlrays.sight.FbGbvSightEngine;
-import teluri.mods.jlrays.sight.misc.ISightUpdateConsumer;
-import teluri.mods.jlrays.sight.misc.AlphaHolder.IAlphaChangeProvider;
+import teluri.mods.jlrays.sight.ISightUpdateConsumer;
+import teluri.mods.jlrays.sight.AlphaHolder.IAlphaChangeProvider;
 
 /**
  * handle light updates logic
