@@ -34,7 +34,6 @@ public abstract class ChangeBlockLightEngine<DL extends AbsDataLayer, S extends 
         super(chunkSource, storage);
     }
 
-
     /**
      * fired when a block update happen. will read the previous and current blockstate hidden in the shiny blockpos and queue the change for a
      * light update
@@ -68,6 +67,14 @@ public abstract class ChangeBlockLightEngine<DL extends AbsDataLayer, S extends 
                 secupd.merge(pos);
             }
         }
+    }
+
+
+    /**
+     * enforce synchronized access of sourceChangeMap put for async use
+     */
+    protected synchronized void syncAddSourceChange(long longpos, BlockState blockState) {
+        sourceChangeMap.putIfAbsent(longpos, blockState);
     }
 
 
@@ -273,7 +280,7 @@ public abstract class ChangeBlockLightEngine<DL extends AbsDataLayer, S extends 
 
     @Override
     public boolean hasLightWork() {
-        return !changeMap.isEmpty() || super.hasLightWork();
+        return this.storage.hasInconsistencies() || !changeMap.isEmpty();
     }
 
 }

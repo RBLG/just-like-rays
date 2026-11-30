@@ -33,12 +33,8 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
     public final float minValCorrector2;
 
 
-    public SdoBlockLightEngine(LightChunkGetter chunkSource) {
-        this(chunkSource, new SdoLightSectionStorage(chunkSource));
-    }
-
-    public SdoBlockLightEngine(LightChunkGetter nchunkSource, SdoLightSectionStorage nstorage) {
-        super(nchunkSource, nstorage);
+    public SdoBlockLightEngine(LightChunkGetter nchunkSource) {
+        super(nchunkSource, new SdoLightSectionStorage(nchunkSource));
 
         JlrConfig config = JlrConfig.get();
 
@@ -130,12 +126,6 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
         });
     }
 
-    /**
-     * enforce synchronized access of sourceChangeMap put for async use
-     */
-    private synchronized void syncAddSourceChange(long longpos, BlockState blockState) {
-        sourceChangeMap.putIfAbsent(longpos, blockState);
-    }
 
     /**
      * iterate over the zone that can be impacted by an update in the SectionUpdate bounds
