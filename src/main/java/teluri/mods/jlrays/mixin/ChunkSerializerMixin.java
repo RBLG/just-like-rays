@@ -33,7 +33,7 @@ public class ChunkSerializerMixin {
     }
 
     /**
-     * initialize datalayer after the above mixin removed the vanilla init
+     * initialize dataLayer after the above mixin removed the vanilla init
      */
     @Inject(method = "parse", at = @At(value = "NEW", //
             target = "(ILnet/minecraft/world/level/chunk/LevelChunkSection;" +
@@ -41,8 +41,8 @@ public class ChunkSerializerMixin {
                     "Lnet/minecraft/world/level/chunk/DataLayer;)" +
                     "Lnet/minecraft/world/level/chunk/storage/SerializableChunkData$SectionData;"//
     ))
-    static private void parseDl(CallbackInfoReturnable<SerializableChunkData> ci, @Local(ordinal = 0) LocalRef<DataLayer> datalayer, @Local(ordinal = 2) CompoundTag compoundTag3) {
-        datalayer.set(JlrConfig.get().lightingMode.createDataLayer(compoundTag3));
+    static private void parseDl(CallbackInfoReturnable<SerializableChunkData> ci, @Local(ordinal = 0) LocalRef<DataLayer> dataLayer, @Local(ordinal = 3) CompoundTag tag) {
+        dataLayer.set(JlrConfig.get().lightingMode.createDataLayer(tag));
     }
 
     @WrapOperation(method = "write*", at = @At(value = "INVOKE", ordinal = 0,
@@ -50,7 +50,8 @@ public class ChunkSerializerMixin {
     ))
     static private void writeDl(CompoundTag tag, String key, byte[] data, Operation<Void> original, @Local SectionData sectionData) {
         var datalayer = sectionData.blockLight;
-        if (datalayer instanceof AbsDataLayer) {
+        if (datalayer == null) {
+        } else if (datalayer instanceof AbsDataLayer) {
             ((AbsDataLayer) datalayer).write(tag);
         } else {
             original.call(tag, key, data);

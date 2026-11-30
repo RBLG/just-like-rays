@@ -28,6 +28,10 @@ public class SdoMode implements ILightingMode {
     public AbsDataLayer createDataLayer(CompoundTag tag) {
         byte[] vandata = MiscHelper.tryGetBytes(tag, BLOCK_LIGHT_VANILLA);
         byte[] jlrdata = MiscHelper.tryGetBytes(tag, BLOCK_LIGHT_JLR);
+        //if its simply empty, then its simply empty :)
+        if (vandata == null && jlrdata == null) {
+            return null;
+        }
 
         //check if the format correspond to a previous version of jlr
         if (jlrdata == null && vandata != null && vandata.length == 4096) {
