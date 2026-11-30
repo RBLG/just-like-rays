@@ -1,16 +1,11 @@
-package teluri.mods.jlrays.config.mode;
+package teluri.mods.jlrays.modes.sdo;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
 import org.jetbrains.annotations.Nullable;
-import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.config.ILightingMode;
-import teluri.mods.jlrays.data.SdoDataLayer;
-import teluri.mods.jlrays.data.AbsDataLayer;
-import teluri.mods.jlrays.light.SdoBlockLightEngine;
-import teluri.mods.jlrays.util.ActionWithCooldown;
+import teluri.mods.jlrays.modes.base.ILightingMode;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
 import teluri.mods.jlrays.util.MiscHelper;
 
 public class SdoMode implements ILightingMode {

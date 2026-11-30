@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.light;
+package teluri.mods.jlrays.modes.base;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
@@ -11,7 +11,6 @@ import net.minecraft.world.level.lighting.LayerLightSectionStorage;
 import org.jetbrains.annotations.Nullable;
 import teluri.mods.jlrays.JustLikeRays;
 import teluri.mods.jlrays.config.JlrConfig;
-import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.util.MiscHelper;
 
 public abstract class AbsLightSectionStorage<DL extends AbsDataLayer> extends LayerLightSectionStorage<AbsLightSectionStorage.AbsDataLayerStorageMap> {

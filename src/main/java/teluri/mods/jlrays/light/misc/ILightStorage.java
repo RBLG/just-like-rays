@@ -5,7 +5,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
-import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
 
 /**
  * abstract the needs of the light engine to keep more independant from mc implementation (in theory)

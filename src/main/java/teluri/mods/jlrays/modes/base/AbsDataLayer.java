@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.data;
+package teluri.mods.jlrays.modes.base;
 
 import java.util.Arrays;
 

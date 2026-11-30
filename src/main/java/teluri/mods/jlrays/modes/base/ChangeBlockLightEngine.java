@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.light;
+package teluri.mods.jlrays.modes.base;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -7,13 +7,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3i;
-import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.light.misc.IBlockStateProvider;
 import teluri.mods.jlrays.light.misc.SectionUpdate;
 import teluri.mods.jlrays.light.misc.TaskCache;

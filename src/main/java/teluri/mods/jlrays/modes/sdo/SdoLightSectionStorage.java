@@ -1,9 +1,9 @@
-package teluri.mods.jlrays.light;
+package teluri.mods.jlrays.modes.sdo;
 
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LightChunkGetter;
-import teluri.mods.jlrays.data.SdoDataLayer;
+import teluri.mods.jlrays.modes.base.AbsLightSectionStorage;
 import teluri.mods.jlrays.util.MiscHelper;
 
 /**

@@ -1,12 +1,10 @@
-package teluri.mods.jlrays.data;
+package teluri.mods.jlrays.modes.sdo;
 
 import net.minecraft.nbt.CompoundTag;
-import teluri.mods.jlrays.config.mode.SdoMode;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
 import teluri.mods.jlrays.util.ToneMapperHelper;
 
-import java.util.Arrays;
-
-import static teluri.mods.jlrays.config.ILightingMode.BLOCK_LIGHT_JLR;
+import static teluri.mods.jlrays.modes.base.ILightingMode.BLOCK_LIGHT_JLR;
 
 /**
  * DataLayer implementation for the Simple Direct lighting Only mode

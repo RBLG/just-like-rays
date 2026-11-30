@@ -12,7 +12,6 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.level.lighting.LightEventListener;
 import teluri.mods.jlrays.config.JlrConfig;
-import teluri.mods.jlrays.light.SdoBlockLightEngine;
 
 
 /**

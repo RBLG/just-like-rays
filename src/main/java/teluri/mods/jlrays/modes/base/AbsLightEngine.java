@@ -1,18 +1,14 @@
-package teluri.mods.jlrays.light;
+package teluri.mods.jlrays.modes.base;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LightChunk;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.data.AbsDataLayer;
 import teluri.mods.jlrays.light.misc.TaskCache;
 
 import java.util.function.BiConsumer;

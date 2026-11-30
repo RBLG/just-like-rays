@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.light;
+package teluri.mods.jlrays.modes.sdo;
 
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import org.joml.Vector3i;
@@ -8,15 +8,13 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import teluri.mods.jlrays.config.BlockConfig;
 import teluri.mods.jlrays.config.JlrConfig;
-import teluri.mods.jlrays.data.AbsDataLayer;
-import teluri.mods.jlrays.data.SdoDataLayer;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
+import teluri.mods.jlrays.modes.base.ChangeBlockLightEngine;
 import teluri.mods.jlrays.light.misc.SectionUpdate;
 import teluri.mods.jlrays.light.misc.TaskCache;
 import teluri.mods.jlrays.light.sight.FbGbvSightEngine;
 import teluri.mods.jlrays.light.sight.misc.ISightUpdateConsumer;
 import teluri.mods.jlrays.light.sight.misc.AlphaHolder.IAlphaChangeProvider;
-import teluri.mods.jlrays.misc.DullBlockPos;
-import teluri.mods.jlrays.misc.ShinyBlockPos;
 
 /**
  * handle light updates logic

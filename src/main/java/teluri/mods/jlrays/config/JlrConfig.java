@@ -1,6 +1,7 @@
 package teluri.mods.jlrays.config;
 
-import teluri.mods.jlrays.config.mode.SdoMode;
+import teluri.mods.jlrays.modes.base.ILightingMode;
+import teluri.mods.jlrays.modes.sdo.SdoMode;
 
 /**
  * general config for the light engine

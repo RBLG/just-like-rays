@@ -8,7 +8,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData;
-import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
 
 /**
  * @author RBLG

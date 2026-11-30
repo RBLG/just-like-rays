@@ -13,7 +13,7 @@ import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.storage.SerializableChunkData;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import teluri.mods.jlrays.config.JlrConfig;
-import teluri.mods.jlrays.data.AbsDataLayer;
+import teluri.mods.jlrays.modes.base.AbsDataLayer;
 
 /**
  * modifies the chunk serialization/deserialization logic to handle jlr data
