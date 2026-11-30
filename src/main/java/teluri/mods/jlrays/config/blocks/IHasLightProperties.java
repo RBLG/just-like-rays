@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.misc;
+package teluri.mods.jlrays.config.blocks;
 
 public interface IHasLightProperties {
 

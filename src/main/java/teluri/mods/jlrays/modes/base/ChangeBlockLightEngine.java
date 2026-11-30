@@ -12,11 +12,10 @@ import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3i;
-import teluri.mods.jlrays.light.misc.IBlockStateProvider;
-import teluri.mods.jlrays.light.misc.SectionUpdate;
-import teluri.mods.jlrays.light.misc.TaskCache;
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder;
-import teluri.mods.jlrays.light.sight.misc.Quadrant;
+import teluri.mods.jlrays.misc.IBlockStateProvider;
+import teluri.mods.jlrays.misc.SectionUpdate;
+import teluri.mods.jlrays.sight.misc.AlphaHolder;
+import teluri.mods.jlrays.sight.misc.Quadrant;
 import teluri.mods.jlrays.misc.DullBlockPos;
 import teluri.mods.jlrays.misc.ShinyBlockPos;
 

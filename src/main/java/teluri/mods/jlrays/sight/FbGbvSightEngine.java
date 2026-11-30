@@ -1,12 +1,12 @@
-package teluri.mods.jlrays.light.sight;
+package teluri.mods.jlrays.sight;
 
 import org.joml.Vector3i;
 
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder;
-import teluri.mods.jlrays.light.sight.misc.ISightUpdateConsumer;
-import teluri.mods.jlrays.light.sight.misc.Quadrant;
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder.IAlphaChangeProvider;
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder.IAlphaProvider;
+import teluri.mods.jlrays.sight.misc.AlphaHolder;
+import teluri.mods.jlrays.sight.misc.ISightUpdateConsumer;
+import teluri.mods.jlrays.sight.misc.Quadrant;
+import teluri.mods.jlrays.sight.misc.AlphaHolder.IAlphaChangeProvider;
+import teluri.mods.jlrays.sight.misc.AlphaHolder.IAlphaProvider;
 import static java.lang.Math.*;
 import java.util.function.Consumer;
 import java.util.stream.Stream;

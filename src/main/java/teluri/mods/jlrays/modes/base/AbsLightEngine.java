@@ -9,7 +9,6 @@ import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
 import org.jetbrains.annotations.Nullable;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.light.misc.TaskCache;
 
 import java.util.function.BiConsumer;
 

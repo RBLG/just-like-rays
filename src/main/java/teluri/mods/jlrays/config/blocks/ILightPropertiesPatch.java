@@ -1,10 +1,9 @@
-package teluri.mods.jlrays.config;
+package teluri.mods.jlrays.config.blocks;
 
 import java.util.function.Consumer;
 
 import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.misc.IHasLightProperties;
 
 /**
  * small trick to avoid boilerplate code in settings

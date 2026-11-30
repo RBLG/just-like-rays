@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateHolder;
 import net.minecraft.world.level.material.FluidState;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.config.BlockConfig;
-import teluri.mods.jlrays.misc.IHasLightProperties;
+import teluri.mods.jlrays.config.blocks.BlockConfig;
+import teluri.mods.jlrays.config.blocks.IHasLightProperties;
 import net.minecraft.world.level.block.state.BlockBehaviour.BlockStateBase;
 
 /**

@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.config;
+package teluri.mods.jlrays.config.blocks;
 
 import java.util.ArrayList;
 import java.util.HashMap;

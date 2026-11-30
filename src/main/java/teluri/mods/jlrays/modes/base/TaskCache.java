@@ -1,4 +1,4 @@
-package teluri.mods.jlrays.light.misc;
+package teluri.mods.jlrays.modes.base;
 
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.BlockPos;
@@ -13,12 +13,11 @@ import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.ChunkSkyLightSources;
 import net.minecraft.world.level.material.FluidState;
 import teluri.mods.jlrays.JustLikeRays;
-import teluri.mods.jlrays.modes.base.AbsDataLayer;
-import teluri.mods.jlrays.modes.base.AbsLightSectionStorage;
+import teluri.mods.jlrays.misc.IBlockStateProvider;
 import teluri.mods.jlrays.modes.sdo.SdoBlockLightEngine;
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder;
-import teluri.mods.jlrays.light.sight.misc.AlphaHolder.IAlphaProvider;
-import teluri.mods.jlrays.light.sight.misc.Quadrant;
+import teluri.mods.jlrays.sight.misc.AlphaHolder;
+import teluri.mods.jlrays.sight.misc.AlphaHolder.IAlphaProvider;
+import teluri.mods.jlrays.sight.misc.Quadrant;
 
 import static java.lang.Math.*;
 
