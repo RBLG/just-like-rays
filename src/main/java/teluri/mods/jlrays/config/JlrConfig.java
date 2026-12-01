@@ -25,10 +25,10 @@ public class JlrConfig {
     /**
      * light simulation mode
      * <br/>  SdoMode : Simple Direct Only, simulate a single light bounce
-     * <br/> SdffMode : Simple Direct + Floodfill Fallback TODO
-     * <br/> SdfbMode : Simple Direct + Floodfill for fallback and Bounce TODO
+     * <br/> SdfMode : Simple Direct + floodfill Fallback TODO
+     * <br/> SdbMode : Simple Direct + floodfill for fallback and Bounce TODO
      * <br/>  FdoMode : Face Direct Only, SDO but with FBGBV output, x6 the memory need TODO?
-     * <br/> + TODO FDFF?,FDFB,Fo?
+     * <br/> + TODO FDF?,FDB,Fo?
      */
     public ILightingMode lightingMode = new SdoMode();
 
