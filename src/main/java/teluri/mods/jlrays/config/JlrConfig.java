@@ -35,7 +35,7 @@ public class JlrConfig {
     /***
      * distance multiplier for light falloff
      */
-    public float distanceRatio = 0.15f;
+    public float distanceRatio = 0.05f;
 
     /**
      * flat malus on light level value (pre rounding). allow values to hit 0 and so have a finite range
