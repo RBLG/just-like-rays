@@ -1,5 +1,6 @@
 package teluri.mods.jlrays.modes.sdo;
 
+import net.minecraft.world.level.chunk.DataLayer;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import org.joml.Vector3i;
 import net.minecraft.core.BlockPos;
@@ -8,6 +9,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import teluri.mods.jlrays.config.blocks.BlockConfig;
 import teluri.mods.jlrays.config.JlrConfig;
+import teluri.mods.jlrays.light.LightLevelCalculator;
 import teluri.mods.jlrays.modes.base.AbsDataLayer;
 import teluri.mods.jlrays.modes.base.ChangeBlockLightEngine;
 import teluri.mods.jlrays.misc.SectionUpdate;
@@ -15,6 +17,7 @@ import teluri.mods.jlrays.misc.TaskCache;
 import teluri.mods.jlrays.sight.FbGbvSightEngine;
 import teluri.mods.jlrays.sight.ISightUpdateConsumer;
 import teluri.mods.jlrays.sight.AlphaHolder.IAlphaChangeProvider;
+import teluri.mods.jlrays.util.MiscHelper;
 
 /**
  * handle light updates logic
@@ -24,23 +27,12 @@ import teluri.mods.jlrays.sight.AlphaHolder.IAlphaChangeProvider;
  */
 public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, SdoLightSectionStorage> {
 
-    public final float distanceRatio;
-    public final float correctedMinimumValue;
-    public final float rangeEdgeNumber;
-    public final int maxRange;
-    public final float minValCorrector2;
+    public final LightLevelCalculator lightCalc;
 
 
     public SdoBlockLightEngine(LightChunkGetter nchunkSource) {
         super(nchunkSource, new SdoLightSectionStorage(nchunkSource));
-
-        JlrConfig config = JlrConfig.get();
-
-        distanceRatio = config.distanceRatio;
-        correctedMinimumValue = config.minimumValue;
-        minValCorrector2 = 15.001f / (15 - correctedMinimumValue); // so that the top value actually equals 15
-        rangeEdgeNumber = 1 / (correctedMinimumValue * distanceRatio);
-        maxRange = getRange(BlockConfig.LazyGet().maxEmission);
+        lightCalc = new LightLevelCalculator();
     }
 
     /**
@@ -75,14 +67,6 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
                 storage.setStoredLevel(longpos, 0); //TODO fix once SectionStorage is updated
             }
         });
-        changeMap.clear();
-        changeMap.trim(512);
-
-        sourceChangeMap.clear();
-        sourceChangeMap.trim(512);
-
-        sectionChangeMap.clear();
-        sectionChangeMap.trim(512);
 
         this.onLightUpdateCompleted();
         return 0;
@@ -92,6 +76,7 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
      * searches for light sources visible from the updated block
      */
     protected void evaluateImpactedSources(Vector3i pos) {
+        int maxRange = this.lightCalc.maxRange;
         long[] inrangepos = new long[changeMap.size()];
         BlockState[] inrangebs = new BlockState[changeMap.size()];
         int size = filterBlockUpdatesByRange(pos, inrangepos, inrangebs, maxRange);
@@ -104,13 +89,14 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
             ISightUpdateConsumer scons = (source, unused1, unused2) -> {
                 BlockState blockState = taskCache.get(source);
                 int sourceemit = blockState.getLightEmission();
-                if (sourceemit != 0) {
-                    // check is done as squared to avoid square roots
-                    float sourcerange = getRangeSquared(sourceemit);
-                    long dist = source.distanceSquared(pos);
-                    if (dist < sourcerange) {
-                        syncAddSourceChange(BlockPos.asLong(source.x, source.y, source.z), blockState);
-                    }
+                if (sourceemit == 0) {
+                    return;
+                }
+                // check is done as squared to avoid square roots
+                float sourcerange = this.lightCalc.getRangeSquared(sourceemit);
+                long dist = source.distanceSquared(pos);
+                if (dist < sourcerange) {
+                    syncAddSourceChange(BlockPos.asLong(source.x, source.y, source.z), blockState);
                 }
                 // no need to check for lightsources in previous blockStates, as they would already be in sourceChangemap
             };
@@ -129,6 +115,7 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
      * iterate over the zone that can be impacted by an update in the SectionUpdate bounds
      */
     protected void groupApproximateImpactedSources(SectionUpdate secupd) {
+        int maxRange = this.lightCalc.maxRange;
         // TODO need a check to avoid iterating over same areas
         // for Z lines, bound start and end based on if there's overlaping areas with other bounds
         // if a Z line is entirely inside another, skip it, as it will be dealt with by another bound
@@ -142,9 +129,10 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
                     // mutpos0.set(itx, ity, itz);
                     BlockState blockState = taskCache.getState(itx, ity, itz);
                     int sourceemit = blockState.getLightEmission();
-                    if (sourceemit != 0) {
-                        syncAddSourceChange(BlockPos.asLong(itx, ity, itz), blockState);
+                    if (sourceemit == 0) {
+                        continue;
                     }
+                    syncAddSourceChange(BlockPos.asLong(itx, ity, itz), blockState);
                 }
             }
         }
@@ -158,10 +146,10 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
         int newemit = newbs.getLightEmission();
 
         if (oldemit != newemit) {
-            int change = getLightLevelChange(source, source, 1, 1, oldemit, newemit);
+            int change = this.lightCalc.getLightLevelChange(source, source, 1, 1, oldemit, newemit);
             this.storage.addStoredLevel(BlockPos.asLong(source.x, source.y, source.z), change); //TODO fix once SectionStorage is done
         }
-        int range = getRange(Math.max(oldemit, newemit));
+        int range = this.lightCalc.getRange(Math.max(oldemit, newemit));
 
         long[] inrangepos = new long[changeMap.size()];
         BlockState[] inrangebs = new BlockState[changeMap.size()];
@@ -194,10 +182,10 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
             int emit = blockState.getLightEmission();
             Vector3i vpos = tmp.set(blockPos.getX(), blockPos.getY(), blockPos.getZ());
 
-            int change = getLightLevelChange(vpos, vpos, 1, 1, 0, emit);
+            int change = this.lightCalc.getLightLevelChange(vpos, vpos, 1, 1, 0, emit);
             this.storage.addStoredLevel(blockPos.asLong(), change);
 
-            int range = getRange(emit);
+            int range = this.lightCalc.getRange(emit);
 
             TaskCache preCache = this.createWithRange(blockPos, range);
             FbGbvSightEngine.forEachQuadrants((quadrant) -> {
@@ -226,45 +214,12 @@ public class SdoBlockLightEngine extends ChangeBlockLightEngine<SdoDataLayer, Sd
         if (data == null) {
             return;
         }
-        int change = getLightLevelChange(source, xyz, ovisi, nvisi, oldemit, newemit);
-        if (change != 0) {
-            int lx = SectionPos.sectionRelative(xyz.x);
-            int ly = SectionPos.sectionRelative(xyz.y);
-            int lz = SectionPos.sectionRelative(xyz.z);
-            int index = AbsDataLayer.getIndex(lx, ly, lz);
-            data.add(index, change);
-            taskCache.notifyUpdate(xyz.x, xyz.y, xyz.z);
+        int change = this.lightCalc.getLightLevelChange(source, xyz, ovisi, nvisi, oldemit, newemit);
+        if (change == 0) {
+            return;
         }
-    }
-
-    /**
-     * get the light update change value without actually applying it
-     */
-    public int getLightLevelChange(Vector3i source, Vector3i xyz, float ovisi, float nvisi, int oldemit, int newemit) {
-        float distinv = 1 / Math.max(1, 1 - distanceRatio + source.distanceSquared(xyz) * distanceRatio);
-
-        int oldlevel = calculateLightLevel(ovisi, distinv, oldemit);
-        int newlevel = calculateLightLevel(nvisi, distinv, newemit);
-
-        return -oldlevel + newlevel;
-    }
-
-    public int calculateLightLevel(float visi, float distinv, int emit) {
-        return emit == 0 || visi == 0 ? 0 : Math.clamp((int) ((visi * distinv * emit - correctedMinimumValue) * minValCorrector2), 0, emit);
-    }
-
-    /**
-     * get the max range impacted by a source of given emission intensity
-     */
-    public int getRange(float emit) {
-        return (int) Math.ceil(Math.sqrt(getRangeSquared(emit)));
-    }
-
-    /**
-     * get the square of the max range impacted by a source of given emission intensity
-     */
-    public float getRangeSquared(float emit) {
-        return (emit - correctedMinimumValue) * rangeEdgeNumber;
+        data.add(MiscHelper.blockToSectionIndex(xyz), change);
+        taskCache.notifyUpdate(xyz.x, xyz.y, xyz.z);
     }
 
 }

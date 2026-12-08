@@ -277,4 +277,16 @@ public abstract class ChangeBlockLightEngine<DL extends AbsDataLayer, S extends 
         return this.storage.hasInconsistencies() || !changeMap.isEmpty();
     }
 
+    public void onLightUpdateCompleted(){
+        changeMap.clear();
+        changeMap.trim(512);
+
+        sourceChangeMap.clear();
+        sourceChangeMap.trim(512);
+
+        sectionChangeMap.clear();
+        sectionChangeMap.trim(512);
+        super.onLightUpdateCompleted();
+    }
+
 }
