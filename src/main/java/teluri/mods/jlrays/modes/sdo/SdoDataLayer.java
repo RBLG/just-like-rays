@@ -39,7 +39,7 @@ public class SdoDataLayer extends AbsDataLayer {
     }
 
     @Override
-    public void write(CompoundTag tag) { //byte[] vandata= Arrays.copyOfRange(this.data,0,2048);
+    public void write(CompoundTag tag) {
         tag.putByteArray(BLOCK_LIGHT_JLR, this.getData());
     }
 
